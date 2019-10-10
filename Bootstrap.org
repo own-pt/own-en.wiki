@@ -1,1 +1,30 @@
-...
+The text files in this repository, which are read by [[https://github.com/own-pt/mill/][mill]], can be
+bootstrapped from the WordNet RDF distributed at this [[https://github.com/own-pt/openWordnet-PT/blob/df754c2e4ee72127553147f16d0d2fedd6b0a9fb/wordnet-en.nt.gz][link]] (PWN 3.0),
+or from RDF data generated from PWN's database files using this [[https://github.com/own-pt/wordnet2rdf/tree/wilbur][tool]].
+
+You will need:
+
+- Python 3 (+ libraries, see =bootstrap/requirements.txt=)
+- (optional) Common Lisp, if you would like to generate the legacy RDF
+  from the WNDB files yourself. This option is not documented.
+
+After obtaining the input RDF mentioned above, there are a couple
+outstanding issues in it that do not allow a clean conversion to
+=mill='s format:
+
+- =mill= assumes every wordsense has unique identifier composed by its
+  language/WN, its lexicographer file, its lexical form, and a lexical
+  identifier. This is not true of adjective satellites in PWN, because
+  they all share the same lexicographer file and the same lexical
+  identifier of 0 (see [[https://github.com/own-pt/openWordnet-PT/issues/154][related issue and its solution]]). This
+  assumption allows to create simpler sense identifiers (versus the
+  legacy sense keys which have special cases for adjective
+  satellites).
+- this distribution has a few wrong URIs that end up pointing to
+  inexisting nodes (see [[https://github.com/own-pt/openWordnet-PT/issues/151][related issue and its solution]]).
+
+Solving the above issues allows one to generate an initial version of
+the text files read by =mill= using the script at
+=bootstrap/legacy-rdf-to-text.py=. Run
+: python legacy-rdf-to-text.py --help
+for help on how to run it.
