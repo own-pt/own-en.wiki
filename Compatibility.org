@@ -1,0 +1,40 @@
+This page lists incompatibilities with the [[https://wordnet.princeton.edu/][Princeton WordNet]].
+
+* TODO Sense keys
+
+* Princeton constant list
+From the [[https://wordnet.princeton.edu/documentation/wndb5wn][WNDB(5)]] manual:
+
+#+BEGIN_QUOTE
+The cntlist(5) file provided with the database lists the number of
+times each sense is tagged in the semantic concordances.  The data
+from cntlist is used by grind(1) to order the senses of each word.
+When the index.pos files are generated, the synset_offsets are output
+in sense number order, with sense 1 first in the list.  Senses with
+the same number of semantic tags are assigned unique but consecutive
+sense numbers.  The WordNet OVERVIEW search displays all senses of the
+specified word, in all syntactic categories, and indicates which of
+the senses are represented in the semantically tagged texts.
+#+END_QUOTE
+
+We intend to release something akin to the Princeton constant list due
+to our work [[https://github.com/own-pt/glosstag][completing the glosstag]].
+
+
+* Verb Example Sentences
+From the [[https://wordnet.princeton.edu/documentation/wndb5wn][WNDB(5)]] manual:
+
+#+BEGIN_QUOTE
+For some verb senses, example sentences illustrating the use of the
+verb sense can be displayed.  Each line of the file sentidx.vrb
+contains a sense_key followed by a space and a comma separated list of
+example sentence template numbers, in decimal.  The file sents.vrb
+lists all of the example sentence templates.  Each line begins with
+the template number followed by a space.  The rest of the line is the
+text of a template example sentence, with %s used as a placeholder in
+the text for the verb.  Both files are sorted alphabetically so that
+the sense_key and template sentence number can be used as indices, via
+binsrch(3), into the appropriate file.
+#+END_QUOTE
+
+These files are not being generated yet.
