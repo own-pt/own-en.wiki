@@ -1,6 +1,28 @@
-This page lists incompatibilities with the [[https://wordnet.princeton.edu/][Princeton WordNet]].
+This page lists incompatibilities with the [[https://wordnet.princeton.edu/][Princeton WordNet]] (PWN).
 
-* TODO Sense keys
+* Sense keys and synset IDs
+
+We maintain a scheme for identification similar to that of PWN, but
+which is nevertheless different. Synset and sense IDs are still
+integers, but now instead of being one integer offset (and an integer
+offset plus another integer in the case of senses), we have a tuple of
+integers correponding to wordnet ID (for multilingual wordnets),
+lexicographer file number, synset type, and integer offset (plus a
+lexical form in the case of senses).
+
+Princeton sense keys actually followed two different schemes, one for
+satellite adjectives which identified a sense by a tuple of
+lexicographer file number, lexical form and its head word (and the
+head's lexical ID), and one for all other senses, which included the
+lexicographer file number, a lexical ID (a meaningless integer used to
+differentiate between two senses in the same lexicographer file with
+the same lexical form).
+
+In OWN, we made this scheme uniform; any sense can be referred to by a
+lexicographer file number, lexical form, a relation name, and the
+relation's target lexical form. (And any synset can be referred to by
+a reference to any of its senses.) This is a generalization of the
+identification scheme used by PWN for adjective satellites.
 
 * Princeton constant list
 From the [[https://wordnet.princeton.edu/documentation/wndb5wn][WNDB(5)]] manual:
