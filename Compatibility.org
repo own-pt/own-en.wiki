@@ -24,6 +24,7 @@ relation's target lexical form. (And any synset can be referred to by
 a reference to any of its senses.) This is a generalization of the
 identification scheme used by PWN for adjective satellites.
 
+
 * Princeton constant list
 From the [[https://wordnet.princeton.edu/documentation/wndb5wn][WNDB(5)]] manual:
 

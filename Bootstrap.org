@@ -4,9 +4,9 @@ or from RDF data generated from PWN's database files using this [[https://github
 
 You will need:
 
-- Python 3 (+ libraries, see =bootstrap/requirements.txt=)
+- Python 3 (+ libraries, see [[https://github.com/own-pt/mill/blob/master/python/requirements.txt][requirements file]])
 - (optional) Common Lisp, if you would like to generate the legacy RDF
-  from the WNDB files yourself. This option is not documented.
+  from the WNDB files yourself. This option is not documented (yet).
 
 After obtaining the input RDF mentioned above, there are a couple
 outstanding issues in it that do not allow a clean conversion to
@@ -23,8 +23,8 @@ outstanding issues in it that do not allow a clean conversion to
 - this distribution has a few wrong URIs that end up pointing to
   inexisting nodes (see [[https://github.com/own-pt/openWordnet-PT/issues/151][related issue and its solution]]).
 
-Solving the above issues allows one to generate an initial version of
-the text files read by =mill= using the script at
-=bootstrap/legacy-rdf-to-text.py=. Run
-: python legacy-rdf-to-text.py --help
-for help on how to run it.
+To generate an initial version of the text files read by =mill= use
+the script at [[https://github.com/own-pt/mill/blob/master/python/bootstrap-legacy-rdf.py][mill's repository]] — it solves the issues above and then
+performs the conversion. Run
+: python python/bootstrap-legacy-rdf.py --help
+from the root of =mill='s repository for help on how to run it.
